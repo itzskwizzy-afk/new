@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'StratosSkyeng', sans-serif;
+    background-color: #0F0804;
+}
+
+.header {
+    height: 100vh;
+    background-image: url(images/13.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.header__overlay {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.50) 80.49%, #0F0804 100%);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header__title {
+    margin: auto;
+    font-size: 96px;
+    text-align: center;
+    color: white;
+    max-width: 658px;
+    font-weight: 400;
+}
+
+.header__link {
+    height: 90px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.17);
+    backdrop-filter: blur(11.5px);
+}
+
+.header__link:hover {
+    opacity: .8;
+}
+
+.header__anchor {
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery {
+    list-style-type: none;
+    margin: 173px auto;
+    max-width: 1200px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 50px 30px;
+}
+
+.gallery__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gallery__image-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.image {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.3s ease;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.gallery__caption {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: 'StratosSkyeng', sans-serif;
+    font-size: 24px;
+    line-height: 1.3;
+    color: #FFFFFF;
+    font-weight: 400;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 20px;
+    pointer-events: none;
+    word-wrap: break-word;
+}
+
+.gallery__image-container:hover .image {
+    filter: grayscale(100%);
+}
+
+.gallery__image-container:hover .gallery__caption {
+    opacity: 1;
+}
+
+.footer {
+    height: 100vh;
+    background-image: url(./images/7.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.footer__overlay {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(180deg, #0F0804 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.footer__text {
+    margin: auto;
+    font-size: 40px;
+    color: white;
+}
+
+@media (max-width: 1024px) {
+    .header__title {
+        font-size: 72px;
+        max-width: 500px;
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 40px 25px;
+        margin: 120px auto;
+    }
+    
+    .gallery__caption {
+        font-size: 20px;
+    }
+    
+    .footer__text {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header__title {
+        font-size: 48px;
+        max-width: 350px;
+    }
+    
+    .header__link {
+        height: 70px;
+    }
+    
+    .header__anchor {
+        font-size: 18px;
+    }
+    
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 30px 20px;
+        margin: 80px auto;
+        padding: 0 15px;
+    }
+    
+    .gallery__caption {
+        font-size: 18px;
+    }
+    
+    .footer__text {
+        font-size: 24px;
+        text-align: center;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header__title {
+        font-size: 36px;
+        max-width: 280px;
+    }
+    
+    .gallery {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin: 60px auto;
+    }
+    
+    .gallery__caption {
+        font-size: 20px;
+    }
+}
